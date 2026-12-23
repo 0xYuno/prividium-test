@@ -1,0 +1,25 @@
+== Alice sends through the proxy ==
+  native transfer with the note as input data: refused: Forbidden
+  recordPayment before the contract is registered: refused: Forbidden
+  recordPayment after registration with a permission: accepted
+  native transfer of 425 wei to Bob, no data: accepted
+
+== Through the Prividium proxy ==
+  alice      note record: note visible=True | plain transfer: visible, value=425 | alice balance: 999999999999999575
+  bob        note record: null | plain transfer: visible, value=425 | alice balance: refused (200: Forbidden)
+  carol      note record: null | plain transfer: null | alice balance: refused (200: Forbidden)
+  auditor    note record: null | plain transfer: null | alice balance: refused (200: Forbidden)
+  anonymous  note record: refused (200: Authentication required: send an X-API-Key header ) | plain transfer: refused (200: Authentication required: send an X-API-Key header ) | alice balance: refused (200: Authentication required: send an X-API-Key header )
+  admin      note record: note visible=True | plain transfer: visible, value=425 | alice balance: 999999999999999575
+
+== Auditor given only rpc_read_eth_getTransactionByHash ==
+  auditor    note record: note visible=True | plain transfer: visible, value=425 | alice balance: refused (200: Forbidden)
+
+== Auditor given full_read_access ==
+  auditor    note record: note visible=True | plain transfer: visible, value=425 | alice balance: refused (200: Forbidden)
+
+== Auditor role removed (same session) ==
+  auditor    note record: null | plain transfer: null | alice balance: refused (200: Forbidden)
+
+== Directly to the Besu node, no login ==
+  anyone     note record: note visible=True | plain transfer: visible, value=425 | alice balance: 999999999999999575
